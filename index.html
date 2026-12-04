@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Resume & Biodata Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2ff, #fce7f3);
+    color: #26324a;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(120deg, #312e81, #7e22ce, #db2777);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.section-title {
+    text-align: center;
+    color: #312e81;
+    margin-bottom: 25px;
+}
+
+.student-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.student-card {
+    background: white;
+    text-align: center;
+    padding: 22px 12px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px #00000015;
+    transition: 0.3s;
+    border-bottom: 5px solid #9333ea;
+}
+
+.student-card:hover {
+    transform: translateY(-7px);
+}
+
+.student-card img {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ddd6fe;
+    margin-bottom: 12px;
+}
+
+.student-card h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.photo-upload {
+    width: 100%;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    background: #6d28d9;
+    font-weight: bold;
+    margin: 5px;
+}
+
+button:hover {
+    background: #4c1d95;
+}
+
+.hidden {
+    display: none;
+}
+
+.options {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.options h2 {
+    color: #312e81;
+    margin-bottom: 15px;
+}
+
+.content {
+    background: white;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000018;
+}
+
+.resume-header {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #312e81, #9333ea);
+    color: white;
+    margin-bottom: 22px;
+}
+
+.resume-header h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.resume-section {
+    margin: 20px 0;
+}
+
+.resume-section h3 {
+    color: #6d28d9;
+    border-left: 5px solid #ec4899;
+    padding: 8px 12px;
+    background: #f5f3ff;
+    margin-bottom: 12px;
+    border-radius: 5px;
+}
+
+.details p {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    line-height: 1.5;
+}
+
+.education-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.education-table th,
+.education-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.education-table th {
+    background: #6d28d9;
+    color: white;
+}
+
+.education-table tr:nth-child(even) {
+    background: #f5f3ff;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    background: #ede9fe;
+    color: #5b21b6;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #555;
+}
+
+@media(max-width: 850px) {
+    .student-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .student-container {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .education-table {
+        font-size: 12px;
+    }
+
+    .education-table th,
+    .education-table td {
+        padding: 7px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header,
+    .student-container,
+    .section-title,
+    .options,
+    .footer,
+    .no-print {
+        display: none !important;
+    }
+
+    .container {
+        margin: 0;
+        padding: 0;
+    }
+
+    .content {
+        display: block !important;
+        max-width: 100%;
+        box-shadow: none;
+        margin: 0;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Student Resume & Biodata Portal</h1>
+    <p>Professional Student Profiles | Resume | Biodata</p>
+</header>
+
+<div class="container">
+
+<h2 class="section-title">Our Student Profiles</h2>
+
+<div class="student-container">
+
+    <div class="student-card">
+        <img id="photoPavani" src="pavani.jpg" alt="Pavani">
+        <h3 style="color:#e11d48;">Pavani</h3>
+        <input class="photo-upload" type="file" accept="image/*"
+        onchange="uploadPhoto(event,'photoPavani')">
+        <button onclick="selectStudent('Pavani')">View Profile</button>
+    </div>
+
+    <div class="student-card">
+        <img id="photoSahana" src="sahana.jpg" alt="Sahana">
+        <h3 style="color:#0891b2;">Sahana</h3>
+        <input class="photo-upload" type="file" accept="image/*"
+        onchange="uploadPhoto(event,'photoSahana')">
+        <button onclick="selectStudent('Sahana')">View Profile</button>
+    </div>
+
+    <div class="student-card">
+        <img id="photoTaniya" src="taniya.jpg" alt="Taniya">
+        <h3 style="color:#9333ea;">Taniya</h3>
+        <input class="photo-upload" type="file" accept="image/*"
+        onchange="uploadPhoto(event,'photoTaniya')">
+        <button onclick="selectStudent('Taniya')">View Profile</button>
+    </div>
+
+    <div class="student-card">
+        <img id="photoTulasi" src="tulasi.jpg" alt="Tulasi">
+        <h3 style="color:#059669;">Tulasi</h3>
+        <input class="photo-upload" type="file" accept="image/*"
+        onchange="uploadPhoto(event,'photoTulasi')">
+        <button onclick="selectStudent('Tulasi')">View Profile</button>
+    </div>
+
+</div>
+
+<div id="options" class="options hidden">
+    <h2 id="selectedName"></h2>
+    <p>Select the document you want to view:</p>
+    <button onclick="showDetails('resume')">📄 View Resume</button>
+    <button onclick="showDetails('biodata')">👤 View Biodata</button>
+</div>
+
+<div id="content" class="content hidden"></div>
+
+<div class="footer">
+    <p>Designed for Student Academic and Professional Profiles</p>
+</div>
+
+</div>
+
+<script>
+
+const students = {
+
+Pavani: {
+email: "pavani@gmail.com",
+phone: "6360032677",
+dob: "10/08/2006",
+gender: "Female",
+address: "Hubli",
+summary: "A motivated Computer Science student with an interest in web development, programming and learning new technologies. Eager to apply technical knowledge and develop professional skills.",
+sslc: "Rotary school",
+sslcMarks: "80%",
+puc: "Mahesh PU college",
+pucMarks: "84%",
+be: "SKSVMACET, Laxmeshwar",
+beYear: "2026",
+skills: ["HTML", "CSS", "Java", "Python", "DBMS"],
+languages: ["English", "Kannada", "Hindi"],
+interests: ["Web Development", "Reading", "Technology"]
+},
+
+Sahana: {
+email: "sahana@gmail.com",
+phone: "8792398740",
+dob: "16/12/2006",
+gender: "Female",
+address: "Gajendragada",
+summary: "An enthusiastic Computer Science student with good learning ability and an interest in software development, teamwork and problem solving.",
+sslc: "JT CBSE",
+sslcMarks: "72%",
+puc: "Vidyanikethan",
+pucMarks: "93%",
+be: "SKSVMACET, Laxmeshwar",
+beYear: "2026",
+skills: ["HTML", "CSS", "Java", "Python", "C"],
+languages: ["English", "Kannada", "Hindi"],
+interests: ["Coding", "Dancing", "Learning"]
+},
+
+Taniya: {
+email: "taniya@gmail.com",
+phone: "6360378881",
+dob: "31/10/2006",
+gender: "Female",
+address: "Gajendragada",
+summary: "A dedicated Computer Science student interested in artificial intelligence, software development and innovative technologies. Looking forward to improving technical and communication skills.",
+sslc: "VT Raibagi school",
+sslcMarks: "85%",
+puc: "SA PU College",
+pucMarks: "80%",
+be: "SKSVMACET, Laxmeshwar",
+beYear: "2026",
+skills: ["HTML", "CSS", "Java", "Python", "AI Basics"],
+languages: ["English", "Kannada", "Hindi"],
+interests: ["Artificial Intelligence", "Photography", "Technology"]
+},
+
+Tulasi: {
+email: "tulasi@gmail.com",
+phone: "7795462570",
+dob: "03/11/2006",
+gender: "Female",
+address: "Dharwad",
+summary: "A hardworking Computer Science student with an interest in programming, web development and problem solving. Interested in gaining practical knowledge and professional experience.",
+sslc: "BM Girls High School",
+sslcMarks: "89%",
+puc: "HIPU College",
+pucMarks: "83%",
+be: "SKSVMACET, Laxmeshwar",
+beYear: "2026",
+skills: ["HTML", "CSS", "Java", "Python", "SQL"],
+languages: ["English", "Kannada", "Hindi"],
+interests: ["Programming", "Gardening", "Reading"]
+}
+
+};
+
+let currentStudent = "";
+
+function uploadPhoto(event, imageId) {
+    const file = event.target.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            document.getElementById(imageId).src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    }
+}
+
+function selectStudent(name) {
+    currentStudent = name;
+
+    document.getElementById("selectedName").innerText =
+        "Welcome, " + name;
+
+    document.getElementById("options").classList.remove("hidden");
+    document.getElementById("content").classList.add("hidden");
+
+    document.getElementById("options").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showDetails(type) {
+    const s = students[currentStudent];
+
+    let html = "";
+
+    if (type === "resume") {
+
+        html = `
+        <div class="resume-header">
+            <h2>${currentStudent}</h2>
+            <p>Computer Science Engineering Student</p>
+            <p>${s.email} | ${s.phone}</p>
+        </div>
+
+        <div class="resume-section details">
+            <h3>Professional Summary</h3>
+            <p>${s.summary}</p>
+        </div>
+
+        <div class="resume-section details">
+            <h3>Personal Information</h3>
+            <p><b>Name:</b> ${currentStudent}</p>
+            <p><b>Email:</b> ${s.email}</p>
+            <p><b>Phone:</b> ${s.phone}</p>
+            <p><b>Date of Birth:</b> ${s.dob}</p>
+            <p><b>Gender:</b> ${s.gender}</p>
+            <p><b>Address:</b> ${s.address}</p>
+        </div>
+
+        <div class="resume-section">
+            <h3>Education</h3>
+            <table class="education-table">
+                <tr>
+                    <th>Qualification</th>
+                    <th>Institution</th>
+                    <th>Marks / Year</th>
+                </tr>
+                <tr>
+                    <td>SSLC</td>
+                    <td>${s.sslc}</td>
+                    <td>${s.sslcMarks}</td>
+                </tr>
+                <tr>
+                    <td>PUC</td>
+                    <td>${s.puc}</td>
+                    <td>${s.pucMarks}</td>
+                </tr>
+                <tr>
+                    <td>B.E.</td>
+                    <td>${s.be}</td>
+                    <td>${s.beYear}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="resume-section">
+            <h3>Technical Skills</h3>
+            <div class="tags">
+                ${s.skills.map(x => `<span class="tag">${x}</span>`).join("")}
+            </div>
+        </div>
+
+        <div class="resume-section">
+            <h3>Languages Known</h3>
+            <div class="tags">
+                ${s.languages.map(x => `<span class="tag">${x}</span>`).join("")}
+            </div>
+        </div>
+
+        <div class="resume-section">
+            <h3>Interests</h3>
+            <div class="tags">
+                ${s.interests.map(x => `<span class="tag">${x}</span>`).join("")}
+            </div>
+        </div>
+
+        <div class="resume-section details">
+            <h3>Declaration</h3>
+            <p>I hereby declare that the information provided above is true and correct to the best of my knowledge.</p>
+            <br>
+            <p><b>Place:</b> ${s.address}</p>
+            <p><b>Name:</b> ${currentStudent}</p>
+        </div>
+        `;
+
+    } else {
+
+        html = `
+        <div class="resume-header">
+            <h2>${currentStudent}</h2>
+            <p>Student Biodata</p>
+        </div>
+
+        <div class="resume-section details">
+            <h3>Personal Details</h3>
+            <p><b>Name:</b> ${currentStudent}</p>
+            <p><b>Date of Birth:</b> ${s.dob}</p>
+            <p><b>Gender:</b> ${s.gender}</p>
+            <p><b>Address:</b> ${s.address}</p>
+            <p><b>Email:</b> ${s.email}</p>
+            <p><b>Phone:</b> ${s.phone}</p>
+        </div>
+
+        <div class="resume-section details">
+            <h3>Educational Details</h3>
+            <p><b>SSLC:</b> ${s.sslc} - ${s.sslcMarks}</p>
+            <p><b>PUC:</b> ${s.puc} - ${s.pucMarks}</p>
+            <p><b>B.E.:</b> ${s.be} - ${s.beYear}</p>
+        </div>
+
+        <div class="resume-section">
+            <h3>Technical Skills</h3>
+            <div class="tags">
+                ${s.skills.map(x => `<span class="tag">${x}</span>`).join("")}
+            </div>
+        </div>
+
+        <div class="resume-section">
+            <h3>Languages Known</h3>
+            <div class="tags">
+                ${s.languages.map(x => `<span class="tag">${x}</span>`).join("")}
+            </div>
+        </div>
+
+        <div class="resume-section">
+            <h3>Interests</h3>
+            <div class="tags">
+                ${s.interests.map(x => `<span class="tag">${x}</span>`).join("")}
+            </div>
+        </div>
+        `;
+    }
+
+    document.getElementById("content").innerHTML = `
+        ${html}
+        <div class="no-print" style="text-align:center;margin-top:25px;">
+            <button onclick="window.print()">🖨 Print / Save PDF</button>
+            <button onclick="goBack()">⬅ Back</button>
+        </div>
+    `;
+
+    document.getElementById("content").classList.remove("hidden");
+
+    document.getElementById("content").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function goBack() {
+    document.getElementById("content").classList.add("hidden");
+    document.getElementById("options").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
